@@ -49,7 +49,7 @@ spec:
             - name: JOBS_SUPPORT_ANY
               value: "false"
             - name: JOBS_SUPPORTED
-              value: "email:send_email,email:send_verification_link"
+              value: "email:send_email,email:send_verification_link,sms:send_verification_code"
             - name: JOBS_CALLBACK_HOST
               value: "knative-job-service.interweb.svc.cluster.local"
             - name: JOBS_CALLBACK_BASE_URL
@@ -65,7 +65,7 @@ spec:
               value: "development"
 
             - name: INTERNAL_GATEWAY_DEVELOPMENT_MAP
-              value: '{"email:send_email":"http://send-email.interweb.svc.cluster.local","email:send_verification_link":"http://send-verification-link.interweb.svc.cluster.local"}'
+              value: '{"email:send_email":"http://send-email.interweb.svc.cluster.local","email:send_verification_link":"http://send-verification-link.interweb.svc.cluster.local","sms:send_verification_code":"http://send-sms.interweb.svc.cluster.local"}'
 
             # Optional: stable hostname for logging/coordination
             - name: HOSTNAME

@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsms
+  labels:
+    app: devsms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devsms
+  template:
+    metadata:
+      labels:
+        app: devsms
+    spec:
+      containers:
+        - name: devsms
+          image: ghcr.io/mrmeaow/devsms:latest
+          ports:
+            - containerPort: 4000
+              name: api
+            - containerPort: 5153
+              name: web
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: devsms
+  labels:
+    app: devsms
+spec:
+  type: ClusterIP
+  selector:
+    app: devsms
+  ports:
+    - name: api
+      port: 4000
+      targetPort: api
+    - name: web
+      port: 5153
+      targetPort: web

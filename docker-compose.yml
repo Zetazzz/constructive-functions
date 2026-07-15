@@ -93,5 +93,11 @@ services:
       - "1025:1025"   # SMTP
       - "8025:8025"   # Web UI
 
+  devsms:
+    image: ghcr.io/mrmeaow/devsms:latest
+    ports:
+      - "4000:4000"   # API
+      - "5153:5153"   # Web UI
+
 volumes:
   pgdata:

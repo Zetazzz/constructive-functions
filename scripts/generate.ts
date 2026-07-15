@@ -282,6 +282,37 @@ function generateSkaffoldYaml(fns: FunctionInfo[]): void {
   }
 }
 
+function symlinkFunctionSupportFiles(fnDir: string, genDir: string, base: string = ''): void {
+  const entries = fs.readdirSync(path.join(fnDir, base)) as string[];
+  for (const entry of entries) {
+    if (entry === '__tests__') continue;
+
+    const relPath = path.join(base, entry);
+    const sourcePath = path.join(fnDir, relPath);
+    const targetPath = path.join(genDir, relPath);
+    const stat = fs.statSync(sourcePath);
+
+    if (stat.isDirectory()) {
+      symlinkFunctionSupportFiles(fnDir, genDir, relPath);
+      continue;
+    }
+
+    if (
+      relPath === 'handler.ts' ||
+      relPath === 'handler.py' ||
+      !(/\.(ts|d\.ts|py)$/.test(entry)) ||
+      entry.endsWith('.test.ts')
+    ) {
+      continue;
+    }
+
+    const targetDir = path.dirname(targetPath);
+    if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
+    const linked = ensureSymlink(sourcePath, targetPath);
+    if (linked) console.log(`    - ${relPath} -> functions/${path.basename(fnDir)}/${relPath}`);
+  }
+}
+
 // --- Main ---
 
 function main(): void {
@@ -360,15 +391,8 @@ function main(): void {
       if (linked) console.log(`    - handler.py -> functions/${fnName}/handler.py`);
     }
 
-    // Symlink any .d.ts or .py files (excluding handler.py which is handled above)
-    const files = fs.readdirSync(fnDir) as string[];
-    for (const file of files) {
-      if (file.endsWith('.d.ts') || (file.endsWith('.py') && file !== 'handler.py')) {
-        const target = path.join(fnDir, file);
-        const linked = ensureSymlink(target, path.join(genDir, file));
-        if (linked) console.log(`    - ${file} -> functions/${fnName}/${file}`);
-      }
-    }
+    // Symlink additional support source files/directories used by richer functions.
+    symlinkFunctionSupportFiles(fnDir, genDir);
   }
 
   // --packages-only: stop here, only workspace packages were needed
@@ -385,9 +409,11 @@ function main(): void {
     allManifests.push(readManifest(fnDir));
   }
 
-  // Auto-assign ports for functions that don't have one
+  // Auto-assign ports for functions that don't have one, filling the lowest
+  // available local function port first so adding a high explicit port does not
+  // shift existing unpinned examples.
   const usedPorts = new Set(allManifests.filter((m) => m.port).map((m) => m.port!));
-  let nextPort = usedPorts.size > 0 ? Math.max(...usedPorts) + 1 : 8081;
+  let nextPort = 8081;
   for (const m of allManifests) {
     if (!m.port) {
       while (usedPorts.has(nextPort)) nextPort++;

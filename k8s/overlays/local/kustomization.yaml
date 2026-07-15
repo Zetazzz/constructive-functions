@@ -7,6 +7,7 @@ resources:
   - ./namespace.yaml
   - ./postgres-local.yaml
   - ./minio-local.yaml
+  - ./devsms-local.yaml
   # Core Constructive config
   - ../../base/constructive/config.yaml
   - ../../base/constructive/dashboard-config.yaml
@@ -26,6 +27,7 @@ resources:
   # Functions
   - ../../base/functions/send-email.yaml
   - ../../base/functions/send-verification-link.yaml
+  - ../../base/functions/send-sms.yaml
 
 patches:
   # Skaffold image replacement: only rewrite function images, not server/dashboard/db-job
@@ -47,6 +49,15 @@ patches:
       version: v1
       kind: Service
       name: send-verification-link
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: constructive-functions:local
+    target:
+      group: serving.knative.dev
+      version: v1
+      kind: Service
+      name: send-sms
   - patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/image
@@ -86,3 +97,27 @@ patches:
       version: v1
       kind: Service
       name: send-verification-link
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/0/value
+        value: "development"
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: SMS_PROVIDER
+          value: "devsms"
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: SMS_SENDER_ID
+          value: "Constructive"
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: DEVSMS_BASE_URL
+          value: "http://devsms.constructive-functions.svc.cluster.local:4000"
+    target:
+      group: serving.knative.dev
+      version: v1
+      kind: Service
+      name: send-sms

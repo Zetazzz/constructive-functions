@@ -23,6 +23,7 @@
     "@constructive-io/knative-job-server": "workspace:^",
     "@constructive-io/knative-job-worker": "workspace:^",
     "@constructive-io/send-email-fn": "workspace:^",
+    "@constructive-io/send-sms-fn": "workspace:^",
     "@constructive-io/send-verification-link-fn": "workspace:^",
     "@pgpmjs/env": "^2.15.3",
     "@pgpmjs/logger": "^2.4.3",

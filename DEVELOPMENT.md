@@ -1,6 +1,6 @@
 # Development Guide
 
-Local development setup for running functions against real infrastructure (Postgres, GraphQL, Mailpit).
+Local development setup for running functions against real infrastructure (Postgres, GraphQL, Mailpit, DevSms).
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ pnpm install
 # 3. Build everything (packages, job service, generated functions)
 pnpm build
 
-# 4. Start infrastructure (Postgres, DB migrations, GraphQL server, Mailpit)
+# 4. Start infrastructure (Postgres, DB migrations, GraphQL server, Mailpit, DevSms)
 make dev
 
 # 5. Wait for db-setup to finish (watch logs)
@@ -60,6 +60,7 @@ After this you should have built artifacts in:
 |---------|--------|
 | `generated/send-verification-link/dist/` | Send-verification-link function server |
 | `generated/send-email/dist/` | Send-email function server |
+| `generated/send-sms/dist/` | Send SMS verification code function server |
 | `generated/example/dist/` | knative-job-example function server |
 | `generated/python-example/dist/` | Python example function server |
 | `job/service/dist/` | Knative job service (worker + scheduler) |
@@ -80,6 +81,7 @@ This runs `docker compose up -d` which starts:
 | **db-setup** | One-shot: creates DB, bootstraps roles, deploys pgpm packages | (exits on completion) |
 | **graphql-server** | Constructive admin GraphQL API (header-based routing) | 3002 |
 | **mailpit** | SMTP capture server with web UI | 1025 (SMTP), 8025 (UI) |
+| **devsms** | Local SMS inbox/API for development verification codes | 4000 (API), 5153 (UI) |
 
 The `db-setup` container must finish before `graphql-server` starts (enforced by `service_completed_successfully`). Watch progress:
 
@@ -100,6 +102,7 @@ You should see:
 - `db-setup` — exited (0)
 - `graphql-server` — running
 - `mailpit` — running
+- `devsms` — running
 
 ### 3. Start Functions Locally
 
@@ -114,6 +117,7 @@ This runs `scripts/dev.ts` which spawns local Node processes with env vars point
 | **job-service** | 8080 | `job/service/dist/run.js` |
 | **send-email** | 8081 | `generated/send-email/dist/index.js` |
 | **send-verification-link** | 8082 | `generated/send-verification-link/dist/index.js` |
+| **send-sms** | 8086 | `generated/send-sms/dist/index.js` |
 | **knative-job-example** | 8083 | `generated/example/dist/index.js` |
 | **python-example** | 8084 | `generated/python-example/...` (python entrypoint) |
 
@@ -135,6 +139,21 @@ curl -X POST http://localhost:8082 \
 ```
 
 Check captured emails at http://localhost:8025 (Mailpit UI).
+
+Send a request to `send-sms` and check captured SMS at http://localhost:5153 (DevSms UI):
+
+```bash
+curl -X POST http://localhost:8086 \
+  -H 'Content-Type: application/json' \
+  -H 'X-Database-Id: constructive' \
+  -d '{"sms_type":"sms_otp_code","phone":"+14155550123","code":"012345"}'
+```
+
+Query DevSms messages through its API:
+
+```bash
+curl "http://localhost:4000/api/sms?limit=10"
+```
 
 Query the GraphQL API directly:
 
@@ -175,9 +194,12 @@ make dev-down          # Stop Docker infrastructure
 | GraphQL API | 3002 |
 | Mailpit SMTP | 1025 |
 | Mailpit UI | 8025 |
+| DevSms API | 4000 |
+| DevSms UI | 5153 |
 | Job Service | 8080 |
 | send-email | 8081 |
 | send-verification-link | 8082 |
+| send-sms | 8086 |
 | knative-job-example | 8083 |
 | python-example | 8084 |
 
@@ -187,11 +209,13 @@ make dev-down          # Stop Docker infrastructure
 Docker Compose (infrastructure):
   postgres -> db-setup (migrations) -> graphql-server
                                        mailpit
+                                       devsms
 
 Local Node processes (functions):
   job/service/dist/run.js                        (port 8080)
-  generated/send-email/dist/index.js           (port 8081)
-  generated/send-verification-link/dist/index.js        (port 8082)
+  generated/send-email/dist/index.js             (port 8081)
+  generated/send-verification-link/dist/index.js (port 8082)
+  generated/send-sms/dist/index.js               (port 8086)
 ```
 
 Infrastructure runs in Docker. Functions run as local Node processes from `generated/` — no Docker rebuild needed when function code changes. Edit `functions/*/handler.ts`, rebuild (`pnpm build`), restart `make dev-fn`.

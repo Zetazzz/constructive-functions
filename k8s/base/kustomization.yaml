@@ -23,6 +23,7 @@ resources:
   # Function workloads
   - ./functions/send-email.yaml
   - ./functions/send-verification-link.yaml
+  - ./functions/send-sms.yaml
 
 # Required Secrets are intentionally not committed in the shared base. Create
 # pg-credentials, postgres-superuser, pgadmin-credentials, mailgun-credentials,

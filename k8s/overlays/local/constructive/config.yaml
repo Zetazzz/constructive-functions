@@ -4,3 +4,6 @@ metadata:
   name: constructive
 data:
   PGHOST: "postgres.constructive-functions.svc.cluster.local"
+  SMS_PROVIDER: "devsms"
+  SMS_SENDER_ID: "Constructive"
+  DEVSMS_BASE_URL: "http://devsms.constructive-functions.svc.cluster.local:4000"

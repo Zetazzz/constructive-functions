@@ -1,0 +1,12 @@
+{
+  "name": "send-sms",
+  "version": "1.0.0",
+  "type": "node-graphql",
+  "port": 8086,
+  "taskIdentifier": "sms:send_verification_code",
+  "description": "Sends SMS verification codes from job payloads",
+  "dependencies": {
+    "@constructive-io/graphql-env": "^3.13.0",
+    "libphonenumber-js": "^1.13.8"
+  }
+}

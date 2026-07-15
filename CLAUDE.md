@@ -1,6 +1,6 @@
 # Constructive Functions
 
-Serverless function workloads (send-email, send-verification-link) with a job queue system deployed via Kubernetes.
+Serverless function workloads (send-email, send-verification-link, send-sms) with a job queue system deployed via Kubernetes.
 
 ## Project Structure
 
@@ -93,6 +93,9 @@ Edit `functions/<name>/handler.ts` → Skaffold syncs the file into the containe
 | Job Service | 8080 |
 | send-email | 8081 |
 | send-verification-link | 8082 |
+| send-sms | 8086 |
+| DevSms API | 4000 |
+| DevSms UI | 5153 |
 
 ## Debugging K8s Pods
 
@@ -113,6 +116,7 @@ kubectl logs -n constructive-functions -l app=knative-job-service -f
 # Function logs
 kubectl logs -n constructive-functions -l app=send-email -f
 kubectl logs -n constructive-functions -l app=send-verification-link -f
+kubectl logs -n constructive-functions -l app=send-sms -f
 
 # Constructive server logs
 kubectl logs -n constructive-functions -l app=constructive-server -f
@@ -135,6 +139,9 @@ kubectl port-forward -n constructive-functions svc/postgres 5432:5432
 kubectl port-forward -n constructive-functions svc/knative-job-service 8080:8080
 kubectl port-forward -n constructive-functions svc/send-email 8081:80
 kubectl port-forward -n constructive-functions svc/send-verification-link 8082:80
+kubectl port-forward -n constructive-functions svc/send-sms 8086:80
+kubectl port-forward -n constructive-functions svc/devsms 4000:4000
+kubectl port-forward -n constructive-functions svc/devsms 5153:5153
 kubectl port-forward -n constructive-functions svc/constructive-server 3002:3000
 ```
 

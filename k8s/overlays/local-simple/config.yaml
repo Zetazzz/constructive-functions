@@ -22,5 +22,9 @@ data:
 
   LOG_TIMESTAMP: "true"
 
+  SMS_PROVIDER: "devsms"
+  SMS_SENDER_ID: "Constructive"
+  DEVSMS_BASE_URL: "http://devsms.constructive-functions.svc.cluster.local:4000"
+
   SEND_EMAIL_DRY_RUN: "true"
   SEND_VERIFICATION_LINK_DRY_RUN: "true"

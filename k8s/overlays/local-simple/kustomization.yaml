@@ -7,6 +7,7 @@ resources:
   # Infrastructure
   - ./postgres-local.yaml
   - ./minio-local.yaml
+  - ./devsms-local.yaml
   # Secrets & config
   - ./config.yaml
   - ./pg-secret.yaml

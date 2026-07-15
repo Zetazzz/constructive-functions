@@ -101,6 +101,28 @@ importers:
         specifier: ^5.1.6
         version: 5.9.3
 
+  generated/send-sms:
+    dependencies:
+      '@constructive-io/fn-runtime':
+        specifier: workspace:^
+        version: link:../../packages/fn-runtime
+      '@constructive-io/graphql-env':
+        specifier: ^3.13.0
+        version: 3.15.0
+      libphonenumber-js:
+        specifier: ^1.13.8
+        version: 1.13.8
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.4
+        version: 22.19.3
+      makage:
+        specifier: ^0.1.10
+        version: 0.1.12
+      typescript:
+        specifier: ^5.1.6
+        version: 5.9.3
+
   generated/send-verification-link:
     dependencies:
       '@constructive-io/fn-runtime':
@@ -230,6 +252,9 @@ importers:
       '@constructive-io/send-email-fn':
         specifier: workspace:^
         version: link:../../generated/send-email
+      '@constructive-io/send-sms-fn':
+        specifier: workspace:^
+        version: link:../../generated/send-sms
       '@constructive-io/send-verification-link-fn':
         specifier: workspace:^
         version: link:../../generated/send-verification-link
@@ -618,6 +643,12 @@ packages:
 
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
+
+  '@constructive-io/graphql-env@3.15.0':
+    resolution: {integrity: sha512-twK195FV69XUwLCQ8ifYxALiGF157N424YUzZhKP52DNmHjBY2GY1hLj6SM5K2t7+LrOFJPNeo7U/d5I9yK+LQ==}
+
+  '@constructive-io/graphql-types@3.14.0':
+    resolution: {integrity: sha512-ATT9HIXD4Qa+WuayaAWzwvbgNBlU1ssCjUroo7zbZsSxXX7pgSDK1KSk/jmCldYIYLez19xgXx3QI7rlP6A/iQ==}
 
   '@constructive-io/job-pg@2.5.4':
     resolution: {integrity: sha512-cjJxL/P1g4s07PiXiw31jb7c56aQmdPur+WyQXC0lAig1DIFSeJqbQjY6PXaFQepxgivwIBf9P9v+EalQaOtPQ==}
@@ -1076,6 +1107,9 @@ packages:
   '@pgpmjs/env@2.17.0':
     resolution: {integrity: sha512-3WPwJ4prFWGGIRzyR52/JG84hM+Qe6lVtQ+bcCpGnGuhukFowALpaegRZxi3LT/pO6D8wW1Y3nW9LugfJLO6KQ==}
 
+  '@pgpmjs/env@2.27.0':
+    resolution: {integrity: sha512-/JTHMBx7X7bnoy5kPCNDgu2eWNkjrBaeIHqlXErcErldt1RMEMjLYQykCYW5QdOAUP8RKS6pIzszvatoROlkAA==}
+
   '@pgpmjs/logger@1.5.0':
     resolution: {integrity: sha512-R27o5MiOsezI5rAWdJyuOkWUK6zxr8Mg61hPs7uCu//sECoprR4/7CVeFIHwn7+gyrjUk0wBz0dQcJhjYzVDpw==}
 
@@ -1090,6 +1124,9 @@ packages:
 
   '@pgpmjs/types@2.28.0':
     resolution: {integrity: sha512-XYCcWnxkIrZEHF2oxxtU1yMeMa4bfw5za5CsDnMx0uasdtG0Y5YwDqruuv0uzYdz0id927LMb6svE38vrmPTIg==}
+
+  '@pgpmjs/types@2.34.0':
+    resolution: {integrity: sha512-2Y6o1IyqfuaogcoIGOECuR33sl7XlLYGQzi5qD6CLLPwAgEXzQj3u6dxchuzWxnWaE3Sf6W+SwLStxx688k2nQ==}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
@@ -2181,6 +2218,10 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
+  graphile-config@1.0.1:
+    resolution: {integrity: sha512-sVdSWNmetW/WZKVQ0Dii2kCu0Le6X6qwuBRecWg575iOMjbZgxo+b4oVeSOTtR6NTKuLsMYQBkzSaeoAKOPB+A==}
+    engines: {node: '>=22'}
+
   graphql-request@7.4.0:
     resolution: {integrity: sha512-xfr+zFb/QYbs4l4ty0dltqiXIp07U6sl+tOKAb0t50/EnQek6CVVBLjETXi+FghElytvgaAWtIOt3EV7zLzIAQ==}
     peerDependencies:
@@ -2294,6 +2335,10 @@ packages:
 
   inquirerer@4.8.1:
     resolution: {integrity: sha512-X8cPy91JMH6EmUPUqgnxc+oYssHdQlitWR23youH2208F2enxElCKc6Mt/5H8KAupYDgOuRuyBO+SRaRXStj8A==}
+
+  interpret@3.1.1:
+    resolution: {integrity: sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==}
+    engines: {node: '>=10.13.0'}
 
   ipaddr.js@1.9.1:
     resolution: {integrity: sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==}
@@ -2684,6 +2729,9 @@ packages:
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
+
+  libphonenumber-js@1.13.8:
+    resolution: {integrity: sha512-80xal1m93rADejw2pMp2MSzFhHCPLEspjHxnH2UtqI+DgAmElsbmLMiqk9niwH9NWAfjsRtaJI+qBrOEmRx9nQ==}
 
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
@@ -3092,6 +3140,9 @@ packages:
 
   pg-env@1.15.0:
     resolution: {integrity: sha512-1bs3pcNOOrA0om3TNJGwbZu7JXKc/tenyVW4KX6ljARxvKtRSUcGl6sbpKVCXJo+Y98W0nRvPgfa/SlqlumRsg==}
+
+  pg-env@1.18.0:
+    resolution: {integrity: sha512-RzZISyA7ZJlnKOurlkqX2k/1iJl5kqn39OlvUbn0wtX1ENYtfClFlbkzye+WFdw/s9VnPY0uSzPJPKcA+8gBxQ==}
 
   pg-env@1.8.2:
     resolution: {integrity: sha512-YzxNQKZmFRRJKX5t149Ys2JoAsc6OCHcaoYH/82si7gwVC9ODaFTFtQn7gv3VpoGsNkH90t6iEPWvmLIgv2rDg==}
@@ -3922,6 +3973,23 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
+  '@constructive-io/graphql-env@3.15.0':
+    dependencies:
+      '@constructive-io/graphql-types': 3.14.0
+      '@pgpmjs/env': 2.27.0
+      deepmerge: 4.3.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@constructive-io/graphql-types@3.14.0':
+    dependencies:
+      '@pgpmjs/types': 2.34.0
+      deepmerge: 4.3.1
+      graphile-config: 1.0.1
+      pg-env: 1.18.0
+    transitivePeerDependencies:
+      - supports-color
+
   '@constructive-io/job-pg@2.5.4':
     dependencies:
       '@constructive-io/job-utils': 2.5.4
@@ -4550,6 +4618,11 @@ snapshots:
       '@pgpmjs/types': 2.21.0
       deepmerge: 4.3.1
 
+  '@pgpmjs/env@2.27.0':
+    dependencies:
+      '@pgpmjs/types': 2.34.0
+      deepmerge: 4.3.1
+
   '@pgpmjs/logger@1.5.0':
     dependencies:
       yanse: 0.2.1
@@ -4569,6 +4642,10 @@ snapshots:
   '@pgpmjs/types@2.28.0':
     dependencies:
       pg-env: 1.15.0
+
+  '@pgpmjs/types@2.34.0':
+    dependencies:
+      pg-env: 1.18.0
 
   '@pkgjs/parseargs@0.11.0':
     optional: true
@@ -5825,6 +5902,17 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
+  graphile-config@1.0.1:
+    dependencies:
+      chalk: 4.1.2
+      debug: 4.4.3(supports-color@5.5.0)
+      interpret: 3.1.1
+      semver: 7.7.3
+      tslib: 2.8.1
+      yargs: 17.7.2
+    transitivePeerDependencies:
+      - supports-color
+
   graphql-request@7.4.0(graphql@16.13.0):
     dependencies:
       '@graphql-typed-document-node/core': 3.2.0(graphql@16.13.0)
@@ -5950,6 +6038,8 @@ snapshots:
       find-and-require-package-json: 0.9.1
       minimist: 1.2.8
       yanse: 0.2.1
+
+  interpret@3.1.1: {}
 
   ipaddr.js@1.9.1: {}
 
@@ -6715,6 +6805,8 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
+  libphonenumber-js@1.13.8: {}
+
   lines-and-columns@1.2.4: {}
 
   locate-path@5.0.0:
@@ -7279,6 +7371,8 @@ snapshots:
   pg-connection-string@2.13.0: {}
 
   pg-env@1.15.0: {}
+
+  pg-env@1.18.0: {}
 
   pg-env@1.8.2: {}
 

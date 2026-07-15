@@ -61,6 +61,9 @@ const sharedEnv: Record<string, string> = {
   SMTP_HOST: 'localhost',
   SMTP_PORT: '1025',
   LOCAL_APP_PORT: '3000',
+  SMS_PROVIDER: 'devsms',
+  DEVSMS_BASE_URL: 'http://localhost:4000',
+  SMS_SENDER_ID: 'Constructive',
   SEND_VERIFICATION_LINK_DRY_RUN: 'true',
   SEND_EMAIL_DRY_RUN: 'true',
 };
